@@ -6,6 +6,10 @@ use Hubleto\App\External\WaiBlue\LinkedinMessages\Models\Account;
 
 class Disconnect extends \Hubleto\Erp\Controllers\ApiController
 {
+  public array $parameters = [
+    'idAccount' => ['type' => 'integer', 'required' => true, 'description' => 'ID of the LinkedIn account.'],
+  ];
+
   public function renderJson(): array
   {
     $idAccount = $this->router()->urlParamAsInteger('idAccount');

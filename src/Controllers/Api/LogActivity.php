@@ -7,6 +7,11 @@ use Hubleto\App\External\WaiBlue\LinkedinMessages\Models\MessageActivity;
 
 class LogActivity extends \Hubleto\Erp\Controllers\ApiController
 {
+  public array $parameters = [
+    'idMessage' => ['type' => 'integer', 'required' => true, 'description' => 'ID of the message.'],
+    'activity' => ['type' => 'string', 'required' => true, 'description' => 'Text of the activity.'],
+  ];
+
   public function renderJson(): array
   {
     $idMessage = $this->router()->urlParamAsInteger('idMessage');

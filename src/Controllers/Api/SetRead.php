@@ -6,6 +6,11 @@ use Hubleto\App\External\WaiBlue\LinkedinMessages\Models\Message;
 
 class SetRead extends \Hubleto\Erp\Controllers\ApiController
 {
+  public array $parameters = [
+    'idMessage' => ['type' => 'integer', 'required' => true, 'description' => 'ID of the message.'],
+    'read' => ['type' => 'boolean', 'description' => 'TRUE = read, FALSE = unread.', 'default' => true],
+  ];
+
   public function renderJson(): array
   {
     $idMessage = $this->router()->urlParamAsInteger('idMessage');

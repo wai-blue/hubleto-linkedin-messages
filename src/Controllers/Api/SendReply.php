@@ -11,6 +11,11 @@ use Hubleto\App\External\WaiBlue\LinkedinMessages\Models\Reply;
 
 class SendReply extends \Hubleto\Erp\Controllers\ApiController
 {
+  public array $parameters = [
+    'idMessage' => ['type' => 'integer', 'required' => true, 'description' => 'ID of the message.'],
+    'body' => ['type' => 'string', 'required' => true, 'description' => 'Text of the reply.'],
+  ];
+
   public function renderJson(): array
   {
     $idMessage = $this->router()->urlParamAsInteger('idMessage');

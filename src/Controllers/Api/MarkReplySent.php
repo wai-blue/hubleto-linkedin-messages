@@ -8,6 +8,10 @@ use Hubleto\App\External\WaiBlue\LinkedinMessages\Models\Reply;
 
 class MarkReplySent extends \Hubleto\Erp\Controllers\ApiController
 {
+  public array $parameters = [
+    'idReply' => ['type' => 'integer', 'required' => true, 'description' => 'ID of the reply.'],
+  ];
+
   public function renderJson(): array
   {
     $idReply = $this->router()->urlParamAsInteger('idReply');

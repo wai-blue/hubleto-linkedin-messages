@@ -7,6 +7,13 @@ use Hubleto\App\External\WaiBlue\LinkedinMessages\Models\Account;
 
 class OauthCallback extends \Hubleto\Erp\Controllers\ApiController
 {
+  public array $parameters = [
+    'code' => ['type' => 'string', 'description' => 'Authorization code from LinkedIn.'],
+    'state' => ['type' => 'string', 'description' => 'State sent to LinkedIn when connecting.'],
+    'error' => ['type' => 'string', 'description' => 'Error from LinkedIn.'],
+    'error_description' => ['type' => 'string', 'description' => 'Description of the error from LinkedIn.'],
+  ];
+
   public bool $hideDefaultDesktop = true;
 
   public function renderJson(): array
